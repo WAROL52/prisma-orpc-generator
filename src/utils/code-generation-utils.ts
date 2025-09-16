@@ -4,6 +4,7 @@ import { SourceFile } from 'ts-morph';
 import { Config } from '../config/schema';
 import { getAvailableAggregations } from './model-utils';
 import { getPrismaMethodName } from './operation-utils';
+import { lowercaseFirst } from './utils';
 
 // Type interfaces for code generation
 interface CodeGenField {
@@ -290,7 +291,7 @@ function generateHandlerCode(
   config: Config,
   model: CodeGenModel
 ): string {
-  const modelVar = modelName.toLowerCase();
+  const modelVar = lowercaseFirst(modelName);
   const _isWrite = [
     'create',
     'createMany',
@@ -308,7 +309,7 @@ function generateHandlerCode(
     const { input: rawInput, context } = opt;
     const input = rawInput as any;
     const ctx = context as Context;
-    const baseOpType = '${baseOpType}';`;
+    const baseOpType = '${baseOpType}';//test test test`;
 
   // Add caching for read operations
 
